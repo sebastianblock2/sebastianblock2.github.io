@@ -211,3 +211,7 @@ h4.sub { font-size: var(--t14); font-weight: 600; color: var(--muted); margin: v
 .mail-line a { display: inline-block; padding: 10px 0; }
 .footer a { padding: 13px 0; margin: -13px 0; }
 @media (min-width: 681px) { nav a { padding: 0 12px; margin: 0 -12px; } }
+
+.cover-label { font-size: var(--t14); font-weight: 600; color: var(--muted); margin: var(--s2) 0 0; letter-spacing: 0; }
+.project dd a { text-decoration: underline; text-underline-offset: 3px; }
+.bio a { text-decoration: underline; text-underline-offset: 3px; }
