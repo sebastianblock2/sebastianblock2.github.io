@@ -1,6 +1,26 @@
-// Quiet entrance for the three theme sections, and email protection.
+// Light/dark switch, quiet entrance for the three theme sections, and email protection.
 // The page is complete without this file.
 (function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) {
+    var current = function () {
+      var t = root.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    var label = function () {
+      btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    label();
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  }
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Sections below the first screen are hidden just before they arrive and fade in once.
